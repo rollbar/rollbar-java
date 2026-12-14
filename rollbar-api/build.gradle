@@ -1,8 +1,12 @@
 dependencies {
-    // SLF4J is optional. com.rollbar.api.logging.Slf4jLogger is the only class that touches it and
-    // is loaded reflectively, so compiling against it here does not make it a dependency of
-    // anything that consumes this module.
+    // SLF4J is optional: needed to compile com.rollbar.api.logging.Slf4jLogger, which is the only
+    // class that references it. LoggerFactory loads that class only after confirming SLF4J is on
+    // the classpath, so when it is absent the class is never loaded and its references are never
+    // resolved. compileOnly keeps it off the runtime classpath and out of the published POM, so it
+    // never becomes a dependency of anything consuming this module.
     compileOnly 'org.slf4j:slf4j-api:1.7.25'
 
+    // Puts SLF4J on the test classpath so LoggerFactoryTest can cover the delegation path rather
+    // than only the fallback.
     testImplementation 'org.slf4j:slf4j-api:1.7.25'
 }
