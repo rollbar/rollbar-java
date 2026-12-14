@@ -2,6 +2,8 @@ package com.rollbar.web.filter;
 
 import static com.rollbar.notifier.config.ConfigBuilder.withAccessToken;
 
+import com.rollbar.api.logging.Logger;
+import com.rollbar.api.logging.LoggerFactory;
 import com.rollbar.notifier.Rollbar;
 import com.rollbar.notifier.config.Config;
 import com.rollbar.notifier.config.ConfigBuilder;
@@ -16,8 +18,6 @@ import javax.servlet.FilterConfig;
 import javax.servlet.ServletException;
 import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 public class RollbarFilter implements Filter {
 

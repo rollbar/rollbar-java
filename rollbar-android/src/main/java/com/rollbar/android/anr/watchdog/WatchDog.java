@@ -4,14 +4,11 @@ import static android.app.ActivityManager.ProcessErrorStateInfo.NOT_RESPONDING;
 
 import android.app.ActivityManager;
 import android.content.Context;
-
 import com.rollbar.android.anr.AnrException;
 import com.rollbar.android.anr.AnrListener;
+import com.rollbar.api.logging.Logger;
+import com.rollbar.api.logging.LoggerFactory;
 import com.rollbar.notifier.provider.Provider;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 

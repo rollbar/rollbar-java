@@ -1,19 +1,16 @@
 package com.rollbar.okhttp;
 
+import com.rollbar.api.logging.Logger;
+import com.rollbar.api.logging.LoggerFactory;
 import com.rollbar.api.payload.data.Level;
 import com.rollbar.api.scrubbing.DefaultUrlSanitizer;
 import com.rollbar.api.scrubbing.StringUrlSanitizer;
-
 import java.io.IOException;
 import java.util.Objects;
-
 import okhttp3.Interceptor;
 import okhttp3.Request;
 import okhttp3.Response;
-
 import org.jetbrains.annotations.NotNull;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 public class RollbarOkHttpInterceptor implements Interceptor {
 

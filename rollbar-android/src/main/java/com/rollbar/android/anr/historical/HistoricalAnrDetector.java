@@ -4,15 +4,12 @@ import android.annotation.SuppressLint;
 import android.app.ActivityManager;
 import android.app.ApplicationExitInfo;
 import android.content.Context;
-
 import com.rollbar.android.anr.AnrDetector;
 import com.rollbar.android.anr.AnrException;
 import com.rollbar.android.anr.AnrListener;
 import com.rollbar.android.anr.historical.stacktrace.ThreadParser;
+import com.rollbar.api.logging.Logger;
 import com.rollbar.api.payload.data.body.RollbarThread;
-
-import org.slf4j.Logger;
-
 import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
