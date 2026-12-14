@@ -5,37 +5,33 @@ import static com.rollbar.android.util.Constants.ROLLBAR_NAMESPACE;
 import android.app.Application;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.PackageManager.NameNotFoundException;
 import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager.NameNotFoundException;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
-
 import android.util.Log;
-
 import com.rollbar.android.anr.AnrDetector;
 import com.rollbar.android.anr.AnrDetectorFactory;
 import com.rollbar.android.anr.AnrException;
 import com.rollbar.android.notifier.sender.ConnectionAwareSenderFailureStrategy;
 import com.rollbar.android.provider.ClientProvider;
-import com.rollbar.api.payload.data.TelemetryType;
-import com.rollbar.api.payload.data.body.RollbarThread;
-import com.rollbar.notifier.config.ConfigProvider;
-import com.rollbar.notifier.telemetry.TelemetryEventTracker;
-import com.rollbar.notifier.uncaughtexception.RollbarUncaughtExceptionHandler;
 import com.rollbar.android.provider.NotifierProvider;
 import com.rollbar.android.provider.PersonProvider;
+import com.rollbar.api.logging.LoggerFactory;
 import com.rollbar.api.payload.data.Level;
+import com.rollbar.api.payload.data.TelemetryType;
+import com.rollbar.api.payload.data.body.RollbarThread;
 import com.rollbar.notifier.config.Config;
 import com.rollbar.notifier.config.ConfigBuilder;
+import com.rollbar.notifier.config.ConfigProvider;
 import com.rollbar.notifier.sender.BufferedSender;
 import com.rollbar.notifier.sender.SyncSender;
 import com.rollbar.notifier.sender.queue.DiskQueue;
+import com.rollbar.notifier.telemetry.TelemetryEventTracker;
+import com.rollbar.notifier.uncaughtexception.RollbarUncaughtExceptionHandler;
 import com.rollbar.notifier.util.ObjectsUtils;
 import com.rollbar.notifier.wrapper.RollbarThrowableWrapper;
 import com.rollbar.notifier.wrapper.ThrowableWrapper;
-
-import org.slf4j.LoggerFactory;
-
 import java.io.Closeable;
 import java.io.File;
 import java.io.IOException;

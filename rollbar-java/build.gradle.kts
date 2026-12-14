@@ -14,9 +14,12 @@ val integTestRuntime by configurations.creating {
 
 dependencies {
     api(project(":rollbar-api"))
-    api("org.slf4j:slf4j-api:1.7.25")
 
     compileOnly("com.google.code.findbugs:jsr305:3.0.2")
+
+    // The notifier logs through com.rollbar.api.logging, which delegates to SLF4J only when the
+    // application already has it. Kept on the test classpath so the delegation is covered.
+    testImplementation("org.slf4j:slf4j-api:1.7.25")
 
     testImplementation("com.google.code.gson:gson:2.13.2")
 

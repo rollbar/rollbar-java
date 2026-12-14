@@ -2,6 +2,8 @@ package com.rollbar.notifier.sender.queue;
 
 import static java.util.Collections.emptyList;
 
+import com.rollbar.api.logging.Logger;
+import com.rollbar.api.logging.LoggerFactory;
 import com.rollbar.api.payload.Payload;
 import com.rollbar.notifier.util.ObjectsUtils;
 import java.io.File;
@@ -15,8 +17,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Queue;
 import java.util.UUID;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * A {@link Queue queue} of {@link Payload payloads} persisted on disk.

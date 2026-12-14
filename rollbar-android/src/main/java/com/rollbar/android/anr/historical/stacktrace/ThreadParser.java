@@ -1,11 +1,9 @@
 package com.rollbar.android.anr.historical.stacktrace;
 
+import com.rollbar.api.logging.Logger;
+import com.rollbar.api.logging.LoggerFactory;
 import com.rollbar.api.payload.data.body.RollbarThread;
 import com.rollbar.notifier.util.BodyFactory;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;

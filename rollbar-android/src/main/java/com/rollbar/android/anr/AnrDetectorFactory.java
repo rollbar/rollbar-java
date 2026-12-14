@@ -2,13 +2,10 @@ package com.rollbar.android.anr;
 
 import android.content.Context;
 import android.os.Build;
-
 import com.rollbar.android.anr.historical.HistoricalAnrDetector;
 import com.rollbar.android.anr.watchdog.WatchdogAnrDetector;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
+import com.rollbar.api.logging.Logger;
+import com.rollbar.api.logging.LoggerFactory;
 import java.io.File;
 
 public class AnrDetectorFactory {

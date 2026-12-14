@@ -1,10 +1,9 @@
 package com.rollbar.notifier.sender;
 
+import com.rollbar.api.logging.Logger;
+import com.rollbar.api.logging.LoggerFactory;
 import com.rollbar.notifier.provider.Provider;
 import com.rollbar.notifier.util.ObjectsUtils;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * A JVM shutdown hook that flushes the payloads still buffered in a {@link Sender sender}.

@@ -1,5 +1,7 @@
 package com.rollbar.reactivestreams.notifier;
 
+import com.rollbar.api.logging.Logger;
+import com.rollbar.api.logging.LoggerFactory;
 import com.rollbar.api.payload.Payload;
 import com.rollbar.api.payload.data.Level;
 import com.rollbar.notifier.RollbarBase;
@@ -11,8 +13,6 @@ import com.rollbar.reactivestreams.notifier.config.Config;
 import com.rollbar.reactivestreams.notifier.sender.http.AsyncHttpClient;
 import java.util.Map;
 import org.reactivestreams.Publisher;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * <p>

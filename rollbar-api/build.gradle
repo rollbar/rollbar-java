@@ -1,2 +1,8 @@
 dependencies {
+    // SLF4J is optional. com.rollbar.api.logging.Slf4jLogger is the only class that touches it and
+    // is loaded reflectively, so compiling against it here does not make it a dependency of
+    // anything that consumes this module.
+    compileOnly 'org.slf4j:slf4j-api:1.7.25'
+
+    testImplementation 'org.slf4j:slf4j-api:1.7.25'
 }

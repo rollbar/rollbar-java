@@ -203,12 +203,20 @@ public class AgentClassLoaderIsolationTest {
     }
   }
 
-  /** Classes the child loader must load itself: the SDK, plus the logging API it needs. */
+  /**
+   * Classes the child loader must load itself: the SDK, plus the logging API it needs.
+   *
+   * <p>
+   * The logging API is {@code com.rollbar.api.logging}, which ships in the same artifact as the
+   * payload classes below and so needs no entry of its own. SLF4J is deliberately absent: it is
+   * optional for the SDK, and leaving it out keeps this test exercising the fallback path an
+   * application without SLF4J would take.
+   * </p>
+   */
   private static URL[] sdkUrls() {
     return new URL[] {
         codeSourceOf("com.rollbar.notifier.telemetry.TelemetryEventTracker"),
         codeSourceOf("com.rollbar.api.payload.data.TelemetryEvent"),
-        codeSourceOf("org.slf4j.Logger"),
     };
   }
 
@@ -285,7 +293,6 @@ public class AgentClassLoaderIsolationTest {
     private static final List<String> OWNED_PACKAGES = Arrays.asList(
         "com.rollbar.notifier.",
         "com.rollbar.api.",
-        "org.slf4j.",
         // The application's own calling code. Named class by class, because the rest of
         // com.rollbar.agent is the agent itself and must stay shared with the parent — one store
         // for the JVM is the whole point.

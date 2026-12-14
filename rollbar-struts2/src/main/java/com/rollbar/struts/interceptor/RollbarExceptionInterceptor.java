@@ -3,10 +3,10 @@ package com.rollbar.struts.interceptor;
 import com.opensymphony.xwork2.ActionInvocation;
 import com.opensymphony.xwork2.inject.Inject;
 import com.opensymphony.xwork2.interceptor.AbstractInterceptor;
+import com.rollbar.api.logging.Logger;
+import com.rollbar.api.logging.LoggerFactory;
 import com.rollbar.notifier.Rollbar;
 import com.rollbar.struts.RollbarFactory;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 public class RollbarExceptionInterceptor extends AbstractInterceptor {
 
