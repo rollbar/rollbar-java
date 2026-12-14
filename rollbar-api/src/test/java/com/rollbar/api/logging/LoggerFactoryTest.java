@@ -16,6 +16,7 @@ public class LoggerFactoryTest {
   public void resetBackendSelection() {
     System.clearProperty(LoggerFactory.PROVIDER_PROPERTY);
     System.clearProperty(ConsoleLogger.DEBUG_PROPERTY);
+    System.clearProperty(ConsoleLogger.STACK_TRACES_PROPERTY);
     LoggerFactory.setProvider(null);
   }
 
