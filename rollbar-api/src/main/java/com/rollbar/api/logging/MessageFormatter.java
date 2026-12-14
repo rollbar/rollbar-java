@@ -14,11 +14,17 @@ package com.rollbar.api.logging;
  *       consumed by a placeholder. {@code format("failed: {}", exception)} therefore yields the
  *       message {@code "failed: {}"} plus the exception, not the exception's text inline.</li>
  *   <li>A placeholder with no remaining argument is left as is.</li>
+ *   <li>A placeholder preceded by a backslash is emitted literally and consumes no argument, so
+ *       {@code "a \{} b {}"} with one argument yields {@code "a {} b <argument>"}. A backslash
+ *       that is itself preceded by a backslash is not an escape: one backslash is emitted and the
+ *       placeholder is substituted as usual. Backslashes elsewhere are left alone.</li>
  * </ul>
  */
 public final class MessageFormatter {
 
   private static final String PLACEHOLDER = "{}";
+
+  private static final char ESCAPE = '\\';
 
   private static final String BROKEN_TO_STRING = "[FAILED toString()]";
 
@@ -60,12 +66,34 @@ public final class MessageFormatter {
       if (placeholder < 0) {
         break;
       }
-      builder.append(format, cursor, placeholder).append(asString(arguments[used]));
+
+      if (isEscaped(format, placeholder)) {
+        if (isDoubleEscaped(format, placeholder)) {
+          // The backslash before the placeholder is itself escaped, so it is not an escape: drop
+          // one backslash and substitute as usual.
+          builder.append(format, cursor, placeholder - 1).append(asString(arguments[used]));
+          used++;
+        } else {
+          // The placeholder is escaped: emit it literally and leave the argument for the next one.
+          builder.append(format, cursor, placeholder - 1).append(PLACEHOLDER);
+        }
+      } else {
+        builder.append(format, cursor, placeholder).append(asString(arguments[used]));
+        used++;
+      }
+
       cursor = placeholder + PLACEHOLDER.length();
-      used++;
     }
 
     return builder.append(format, cursor, format.length()).toString();
+  }
+
+  private static boolean isEscaped(String format, int placeholder) {
+    return placeholder > 0 && format.charAt(placeholder - 1) == ESCAPE;
+  }
+
+  private static boolean isDoubleEscaped(String format, int placeholder) {
+    return placeholder >= 2 && format.charAt(placeholder - 2) == ESCAPE;
   }
 
   private static String asString(Object argument) {

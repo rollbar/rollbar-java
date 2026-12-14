@@ -92,6 +92,31 @@ public class MessageFormatterTest {
   }
 
   @Test
+  public void shouldEmitAnEscapedPlaceholderLiterallyWithoutConsumingAnArgument() {
+    // The Java literals below contain a single backslash before the placeholder.
+    assertEquals("a {} b X", MessageFormatter.format("a \\{} b {}", "X").getMessage());
+    assertEquals("{} only", MessageFormatter.format("\\{} only", "X").getMessage());
+    assertEquals("{}{}P", MessageFormatter.format("\\{}\\{}{}", "P").getMessage());
+  }
+
+  /**
+   * A backslash that is itself escaped does not escape the placeholder: one backslash survives and
+   * the placeholder is substituted.
+   */
+  @Test
+  public void shouldNotTreatADoubleBackslashAsEscapingThePlaceholder() {
+    assertEquals("a \\X b", MessageFormatter.format("a \\\\{} b", "X").getMessage());
+    assertEquals("\\live and \\{}",
+        MessageFormatter.format("\\\\{} and \\{}", "live").getMessage());
+  }
+
+  @Test
+  public void shouldLeaveBackslashesThatDoNotPrecedeAPlaceholderAlone() {
+    assertEquals("a \\n b X", MessageFormatter.format("a \\n b {}", "X").getMessage());
+    assertEquals("trailing \\", MessageFormatter.format("trailing \\", "X").getMessage());
+  }
+
+  @Test
   public void shouldHandleANullPattern() {
     assertNull(MessageFormatter.format(null, "unused").getMessage());
   }
